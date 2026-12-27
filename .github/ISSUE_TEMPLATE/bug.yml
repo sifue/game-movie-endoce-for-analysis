@@ -1,0 +1,37 @@
+name: 不具合を報告
+description: 起動、変換、分割、出力ファイルの問題を報告します。
+title: "[不具合] "
+body:
+  - type: markdown
+    attributes:
+      value: "ここは公開の場です。個人名やファイルパスは伏せ、録画や音声を添付しないでください。"
+  - type: input
+    id: environment
+    attributes:
+      label: WindowsとFFmpegのバージョン
+      placeholder: Windows 11、FFmpeg 8.0（不明でも可）
+    validations:
+      required: true
+  - type: input
+    id: video
+    attributes:
+      label: 元動画の形式と長さ
+      placeholder: MKV、1080p、60fps、約40分、音声2トラック
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順と期待した結果
+      placeholder: ZIPを展開し、動画を2本まとめてBATにドロップした。両方の変換を期待した。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 実際に起きたこと
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: エラーメッセージ（個人情報を除いてください）
+      render: text
