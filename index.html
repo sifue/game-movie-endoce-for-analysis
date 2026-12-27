@@ -3,6 +3,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ゲーム録画を10分ずつ分割 | Game Movie Encode</title>
+<meta name="description" content="ゲーム録画をドラッグ＆ドロップで約10分ごとのMP4に変換。Windows 11でのFFmpegの導入手順と、ChatGPTで試合を振り返るためのプロンプトを紹介します。">
+<link rel="canonical" href="https://sifue.github.io/game-movie-endoce-for-analysis/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Game Movie Encode">
+<meta property="og:url" content="https://sifue.github.io/game-movie-endoce-for-analysis/">
+<meta property="og:title" content="ゲーム録画を10分ずつ分割 | Game Movie Encode">
+<meta property="og:description" content="ゲーム録画をドラッグ＆ドロップで約10分ごとのMP4に変換。Windows 11でのFFmpegの導入手順と、ChatGPTで試合を振り返るためのプロンプトを紹介します。">
+<meta property="og:image" content="https://sifue.github.io/game-movie-endoce-for-analysis/social-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Game Movie Encodeで30分のゲーム録画を10分ずつ3本のMP4に分割する例">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ゲーム録画を10分ずつ分割 | Game Movie Encode">
+<meta name="twitter:description" content="ゲーム録画をドラッグ＆ドロップで約10分ごとのMP4に変換。Windows 11でのFFmpegの導入手順と、ChatGPTで試合を振り返るためのプロンプトを紹介します。">
+<meta name="twitter:image" content="https://sifue.github.io/game-movie-endoce-for-analysis/social-card.png">
+<meta name="twitter:image:alt" content="Game Movie Encodeで30分のゲーム録画を10分ずつ3本のMP4に分割する例">
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#101314;color:#f6f7f4;font:16px/1.85 "Yu Gothic UI",Meiryo,sans-serif;max-width:1160px;padding:0 5%}a{color:inherit;text-underline-offset:5px}a:hover{color:#beff65}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:23px 0;font:600 15px monospace}header{border-bottom:1px solid #35403b}b,small{color:#beff65}main{display:grid;grid-template-columns:1.3fr 1fr;gap:6%;align-items:center;padding:80px 0}h1{font-size:clamp(34px,4.3vw,58px);line-height:1.32;margin:18px 0;letter-spacing:-.04em}p,li{color:#c1cbc7}small,figure{font:600 13px/1.6 monospace}a.button{display:inline-block;margin:14px 0 10px;background:#beff65;color:#101314;border-radius:8px;padding:12px 22px;text-decoration:none;font-weight:bold}a.button:hover{background:white}figure{background:#1d2424;border:1px solid #394444;border-radius:16px;padding:23px;margin:0}svg{display:block;width:100%;margin:20px 0}figure div span{background:#394743;flex:1;text-align:center;padding:10px 0;border-radius:4px}figure div span:first-child{color:#beff65;background:#344a29}section{padding:25px 0;border-block:1px solid #35403b}ol{padding-left:23px}li::marker{color:#beff65}li{margin:10px 0}footer{line-height:2}summary{cursor:pointer}aside{font-size:14px;color:#b4bfbb} @media(max-width:800px){main{display:block;padding:38px 0}figure{margin-top:30px}header{font-size:13px}}
 main{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding:56px 0}figure .row{gap:5px}section{padding:44px 0;border-bottom:0}h2{margin:6px 0 24px;font-size:clamp(23px,3vw,31px);line-height:1.5}h3{font-size:19px;margin:26px 0 5px}p{margin:8px 0 16px}nav,.flow{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}nav a{font-weight:bold;font-size:15px;text-decoration:none}nav{padding:18px 0}section a,li strong{color:#beff65}code,kbd{font: .95em Consolas,monospace;background:#25302f;color:white;padding:3px 5px;border-radius:4px}body{overflow-wrap:anywhere}.note,figcaption{font-size:14px;color:#aebfb9}.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}img{display:block;width:100%;border-radius:10px;margin:18px 0 8px}.step{padding:18px 21px;background:#1b2422;border-radius:12px;border:1px solid #35433e}.step p:last-child{margin-bottom:0}.step h3{margin-top:0}.flow{margin:20px 0;align-items:center}.flow div{flex:1;min-width:0}.flow strong{font-size:17px}.flow b{font-size:21px}.flow small{display:block;margin-bottom:6px}button{cursor:pointer;font:inherit;border:0;font-weight:bold;border-radius:6px;padding:7px 14px;background:#beff65;color:#101314}button:hover{background:white}pre{background:#0b1010;padding:16px;border-radius:8px;white-space:pre-wrap;font:15px/1.85 Consolas,'Noto Sans CJK JP',sans-serif;overflow-wrap:anywhere}details{padding:13px 0;border-top:1px solid #35403b}summary{font-weight:bold}footer{border-top:1px solid #35403b}a:focus-visible,button:focus-visible{outline:3px solid #6cf}ol{margin-top:4px}.path{padding:10px 16px;border-left:3px solid #beff65;background:#1c2624}.path span{color:#beff65} @media(max-width:760px){.cols{grid-template-columns:1fr;gap:18px}.flow{display:grid;gap:6px}.flow b{transform:rotate(90deg);justify-self:center}section{padding:26px 0}nav{gap:10px}figure{padding:16px}.step{padding:14px}header{gap:6px}}
